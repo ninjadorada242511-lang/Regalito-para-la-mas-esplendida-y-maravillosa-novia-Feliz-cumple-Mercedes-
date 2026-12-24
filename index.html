@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recuerdos del tiempo</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <main id="animacion">
+
+        <section id="escena">
+
+            <!-- ===================================
+                 PANTALLA DE INICIO
+            ==================================== -->
+
+            <div class="cielo">
+
+                <h1>Recuerdos del tiempo</h1>
+
+                <p>Nuestra travecía, tu y yo, contra el mundo </p>
+
+                <button id="comenzarViaje" type="button">
+                    Comenzar viaje
+                </button>
+
+            </div>
+
+
+            <!-- ===================================
+                 TRANSICIÓN DEL PORTAL
+            ==================================== -->
+
+            <div
+                id="transicionPortal"
+                class="portal-pantalla oculto"
+                aria-live="polite"
+            >
+
+                <div class="portal-anillo">
+                    <div class="portal-centro"></div>
+                </div>
+
+                <p class="textoPortal">Abriendo portal...</p>
+
+            </div>
+
+
+            <!-- ===================================
+                 ESCENA DE LOS UNIVERSOS
+            ==================================== -->
+
+            <div id="escenaUniverso" class="escena-universo oculto">
+
+                  <h2 id="nombreUniverso"></h2>
+
+                  <img
+                       id="imagenUniverso"
+                      src=""
+                      alt="Imagen del universo"
+            >
+
+             <p id="fraseUniverso"></p>
+
+              <div class="botones-universo">
+
+                 <button id="anteriorUniverso" type="button">
+                     Pa' tras
+                 </button>
+
+                 <button id="siguienteUniverso" type="button">
+                        Pa' delante
+              </button>
+
+             </div>
+
+        </div>
+
+
+            <!-- ===================================
+                 PANTALLA FINAL
+            ==================================== -->
+
+            <div id="pantallaFinal" class="pantalla-final oculto">
+
+                <div class="sol-final"></div>
+
+                <div class="luna-final"></div>
+
+                <div class="portal-final">
+                    <div class="portal-final-centro"></div>
+                </div>
+
+                <div class="contenido-final">
+
+                    <h2>Volver donde todo inicio, la realida, 
+                        el mundo que mas deseo compartir contigo</h2>
+
+                    <p>
+                        Nuestro viaje aun no va nisiquiera por la mitad,
+                        aun deseo explorar y conocer mucho mas!
+                        a tu lado, juntas, como hemos venido haciendolo...
+                        
+                    </p>
+
+                    <h2>Asi que, feliz cumpleaños Mercedes! El amor de mi vida
+                        te mereces todos los regalos del mundo!</h2>
+
+                     <p>
+                        y tambien todo el amor que hay en el,
+                        se que solo soy una, pero, espero que todo
+                        mi amor, pueda hacerte feliz! 🫂❤️
+                        Pd: Feliz Navidad! Lamento no haberme podido
+                        hacer tp bajo tu arbol 👉👈
+                    </p>
+
+
+                    <button id="volverInicio" type="button">
+                        Volver al inicio
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

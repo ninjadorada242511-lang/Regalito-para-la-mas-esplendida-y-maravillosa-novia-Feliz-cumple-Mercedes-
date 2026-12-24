@@ -1,0 +1,1490 @@
+
+/* ===================================
+   CONFIGURACIÓN GENERAL
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #050d25;
+}
+
+#animacion {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#escena {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(ellipse at 50% 110%, #173c70 0%, transparent 55%),
+        linear-gradient(180deg, #050d25, #0b1b3b 65%, #102b50);
+}
+
+/* ===================================
+   PANTALLA INICIAL
+=================================== */
+
+.cielo {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: #ffffff;
+}
+
+.cielo h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: #c6e2ff;
+
+    text-shadow:
+        0 0 5px #c6e2ff,
+        0 0 12px #8fcaff,
+        0 0 25px #5baaff,
+        0 0 40px #3b8cff;
+}
+
+.cielo p {
+    margin-top: 18px;
+    font-size: 1.1rem;
+    color: #bda4ff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px #ffffff;
+}
+
+/* ===================================
+   FRASE DE CADA UNIVERSO
+=================================== */
+
+#fraseUniverso {
+    position: relative;
+    z-index: 3;
+
+    width: 85%;
+    max-width: 750px;
+
+    margin: 25px auto 5px;
+
+    color: #ffffff;
+    font-size: 18px;
+    letter-spacing: 3px;
+    line-height: 1.6;
+    text-align: center;
+
+    text-shadow:
+        0 0 5px var(--portal-secundario),
+        0 0 12px var(--portal-secundario),
+        0 0 22px var(--portal-secundario);
+}
+
+/* ===================================
+   ESTRELLAS
+=================================== */
+
+.estrella {
+    position: absolute;
+    display: block;
+    width: 3px;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    opacity: 0.8;
+    box-shadow:
+        0 0 4px #ffffff,
+        0 0 8px #8fcaff;
+    pointer-events: none;
+    z-index: 1;
+
+    animation: brillar 3s infinite ease-in-out alternate;
+    animation-delay: var(--retraso, 0s);
+}
+
+/* ===================================
+   CONSTELACIONES
+=================================== */
+
+.constelaciones {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.linea-constelacion {
+    stroke: #a8d8ff;
+    stroke-width: 1.5;
+    opacity: 0.8;
+}
+
+.estrella-constelacion {
+    fill: #ffffff;
+    filter: drop-shadow(0 0 5px #8fcaff);
+    animation: brilloConstelacion 3s infinite alternate ease-in-out;
+}
+
+@keyframes brillar {
+    0% {
+        opacity: 0.55;
+        transform: scale(0.95);
+        filter: brightness(0.9);
+    }
+
+    50% {
+        opacity: 0.75;
+        transform: scale(1.02);
+        filter: brightness(1.1);
+    }
+
+    100% {
+        opacity: 0.65;
+        transform: scale(0.98);
+        filter: brightness(1);
+    }
+}
+
+/* ===================================
+   BOTONES
+=================================== */
+
+#comenzarViaje,
+#siguienteUniverso,
+#volverInicio {
+    position: relative;
+    z-index: 20;
+    pointer-events: auto;
+    cursor: pointer;
+
+    display: inline-block;
+    margin-top: 35px;
+    padding: 14px 38px;
+
+    color: #ffe5e5;
+    font-size: 16px;
+    letter-spacing: 2px;
+
+    background: rgba(35, 91, 145, 0.35);
+    border: 1px solid #8fcaff;
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 15px rgba(105, 180, 255, 0.25);
+
+    transition: all 0.3s ease;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#comenzarViaje:hover,
+#siguienteUniverso:hover,
+#volverInicio:hover {
+    background: rgba(65, 135, 200, 0.5);
+    box-shadow: 0 0 25px rgba(105, 180, 255, 0.65);
+    transform: scale(1.06);
+}
+
+/* ===================================
+   ELEMENTOS OCULTOS
+=================================== */
+
+.oculto {
+    display: none !important;
+}
+
+
+/* ===================================
+   PORTAL DE TRANSICIÓN
+=================================== */
+
+.portal-pantalla {
+    --portal-primario: #ff3030;
+    --portal-secundario: #171717;
+
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #173c70 0%,
+            #0b1b3b 45%,
+            #050d25 100%
+        );
+
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
+
+.portal-pantalla.desvanecer {
+    opacity: 0;
+}
+
+/* ESTRELLAS DEL PORTAL */
+
+.portal-pantalla::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, #ffffff 1.5px, transparent 2px),
+        radial-gradient(circle, #8fcaff 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 2px, transparent 3px),
+        radial-gradient(circle, #bda4ff 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 1px, transparent 2px),
+        radial-gradient(circle, #8fcaff 1.5px, transparent 2px);
+
+    background-size:
+        130px 150px,
+        190px 180px,
+        240px 210px,
+        170px 230px,
+        280px 160px,
+        210px 250px;
+
+    background-position:
+        10px 20px,
+        70px 90px,
+        120px 40px,
+        30px 150px,
+        180px 70px,
+        90px 200px;
+
+    opacity: 0.8;
+    animation: brilloEstrellas 5s ease-in-out infinite alternate;
+}
+
+/* ANILLO DEL PORTAL */
+
+.portal-anillo {
+    position: relative;
+    z-index: 1;
+
+    width: 110px;
+    height: 110px;
+
+    border: 4px solid var(--portal-primario);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px var(--portal-primario),
+        0 0 35px var(--portal-secundario),
+        inset 0 0 20px var(--portal-secundario);
+
+    animation: abrirPortal 2s ease-in-out infinite alternate;
+}
+
+/* CENTRO DEL PORTAL */
+
+.portal-centro {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        var(--portal-primario) 40%,
+        var(--portal-secundario) 75%,
+        #050d25 100%
+    );
+
+    animation: girarPortal 4s linear infinite;
+}
+
+@keyframes abrirPortal {
+    from {
+        transform: scale(0.8);
+        box-shadow:
+            0 0 15px var(--portal-primario),
+            0 0 25px var(--portal-secundario);
+    }
+
+    to {
+        transform: scale(1.5);
+        box-shadow:
+            0 0 30px var(--portal-primario),
+            0 0 65px var(--portal-secundario);
+    }
+}
+
+@keyframes girarPortal {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* MENSAJE DEL PORTAL */
+
+.textoPortal,
+#mensajePortal {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 55px;
+    color: #ffffff;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-align: center;
+    text-shadow:
+    0 0 5px var(--portal-primario),
+    0 0 12px var(--portal-primario),
+    0 0 22px var(--portal-primario);
+}
+
+/* ===================================
+   ESCENA DE CADA UNIVERSO
+=================================== */
+
+.escena-universo {
+    --portal-primario: #ff3030;
+    --portal-secundario: #171717;
+
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 45%, #173c70, #050d25 75%);
+
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.escena-universo.aparecer {
+    opacity: 1;
+}
+
+/* CENTRADO DEL CONTENIDO DEL UNIVERSO */
+
+#nombreUniverso {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#imagenUniverso {
+    display: block;
+    margin: 0 auto;
+}
+
+/* FRASE DE CADA UNIVERSO */
+
+#fraseUniverso {
+    position: relative;
+    z-index: 3;
+
+    width: 85%;
+    max-width: 750px;
+    margin: 25px auto 5px;
+
+    color: #ffffff;
+    font-size: 18px;
+    letter-spacing: 3px;
+    line-height: 1.6;
+    text-align: center;
+
+    text-shadow:
+        0 0 5px var(--portal-primario),
+        0 0 12px var(--portal-primario),
+        0 0 22px var(--portal-primario);
+}
+
+#siguienteUniverso {
+    display: block;
+    margin: 5px auto 0;
+}
+
+
+/* CIELO ESTRELLADO DE LOS UNIVERSOS */
+
+.escena-universo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, #ffffff 1.5px, transparent 2px),
+        radial-gradient(circle, #8fcaff 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 2px, transparent 3px),
+        radial-gradient(circle, #bda4ff 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 1px, transparent 2px),
+        radial-gradient(circle, #8fcaff 1.5px, transparent 2px);
+
+    background-size:
+        130px 150px,
+        190px 180px,
+        240px 210px,
+        170px 230px,
+        280px 160px,
+        210px 250px;
+
+    background-position:
+        10px 20px,
+        70px 90px,
+        120px 40px,
+        30px 150px,
+        180px 70px,
+        90px 200px;
+
+    opacity: 0.8;
+    animation: brilloEstrellas 5s ease-in-out infinite alternate;
+}
+/* ESTRELLAS DETRÁS DEL CONTENIDO */
+.escena-universo > .estrella {
+    position: absolute;
+    z-index: 0 !important;
+    pointer-events: none;
+}
+
+/* IMAGEN Y CONTENIDO DEL UNIVERSO ENCIMA */
+.escena-universo > h2,
+.escena-universo > img,
+.escena-universo > button {
+    position: relative;
+    z-index: 2;
+}
+
+/* BRILLO NATURAL DE LAS ESTRELLAS */
+
+@keyframes brilloEstrellas {
+    0% {
+        opacity: 0.55;
+        filter: brightness(0.9);
+    }
+
+    50% {
+        opacity: 0.72;
+        filter: brightness(1.08);
+    }
+
+    100% {
+        opacity: 0.62;
+        filter: brightness(1);
+    }
+}
+
+/* CONTENIDO POR ENCIMA DEL FONDO */
+
+.escena-universo h2,
+.escena-universo img,
+.escena-universo button {
+    position: relative;
+    z-index: 1;
+}
+
+/* TÍTULO DEL UNIVERSO */
+
+.escena-universo h2 {
+    color: #ffffff;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    text-align: center;
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 8px var(--portal-primario),
+        0 0 18px var(--portal-secundario);
+}
+
+/* IMAGEN DEL UNIVERSO */
+
+.escena-universo img {
+    max-width: 85%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px rgba(143, 202, 255, 0.3),
+        0 0 18px var(--portal-primario);
+
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(8px);
+}
+
+/* ANIMACIÓN DE LA IMAGEN */
+
+.escena-universo.aparecer img {
+    animation: imagenEmerger 2.8s ease forwards;
+    animation-delay: 0.2s;
+}
+
+@keyframes imagenEmerger {
+    0% {
+        opacity: 0;
+        transform: scale(0.94);
+        filter: blur(8px);
+    }
+
+    65% {
+        opacity: 0.8;
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* BOTÓN DE CONTINUACIÓN */
+
+#siguienteUniverso {
+    color: #ffffff;
+
+    border-color: var(--portal-primario);
+
+    background:
+        linear-gradient(
+            120deg,
+            color-mix(in srgb, var(--portal-primario) 35%, transparent),
+            color-mix(in srgb, var(--portal-secundario) 35%, transparent)
+        );
+
+    box-shadow:
+        0 0 15px var(--portal-primario),
+        0 0 25px color-mix(in srgb, var(--portal-secundario) 60%, transparent);
+}
+
+/* ===================================
+   ESCENA DE CADA UNIVERSO
+=================================== */
+
+.escena-universo {
+    --portal-primario: #ff3030;
+    --portal-secundario: #171717;
+
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 60px;
+    align-items: center;
+
+    padding: 25px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 45%, #173c70, #050d25 75%);
+
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.escena-universo.aparecer {
+    opacity: 1;
+}
+
+/* CIELO ESTRELLADO DE LOS UNIVERSOS */
+
+.escena-universo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, #ffffff 1.5px, transparent 2px),
+        radial-gradient(circle, #8fcaff 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 2px, transparent 3px),
+        radial-gradient(circle, #bda4ff 1px, transparent 2px),
+        radial-gradient(circle, #ffffff 1px, transparent 2px),
+        radial-gradient(circle, #8fcaff 1.5px, transparent 2px);
+
+    background-size:
+        130px 150px,
+        190px 180px,
+        240px 210px,
+        170px 230px,
+        280px 160px,
+        210px 250px;
+
+    background-position:
+        10px 20px,
+        70px 90px,
+        120px 40px,
+        30px 150px,
+        180px 70px,
+        90px 200px;
+
+    animation: brilloEstrellas 3s ease-in-out infinite alternate;
+}
+
+@keyframes brilloEstrellas {
+    0% {
+        opacity: 0.35;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+
+    100% {
+        opacity: 0.45;
+    }
+}
+
+/* CONTENIDO POR ENCIMA DEL FONDO */
+
+.escena-universo h2,
+.escena-universo img,
+.escena-universo button {
+    position: relative;
+    z-index: 1;
+}
+
+/* TÍTULO DEL UNIVERSO */
+
+.escena-universo h2 {
+    color: #ffffff;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    text-align: center;
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 8px var(--portal-primario),
+        0 0 18px var(--portal-secundario);
+}
+
+/* IMAGEN DEL UNIVERSO */
+
+.escena-universo img {
+    max-width: 85%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px rgba(143, 202, 255, 0.3),
+        0 0 18px var(--portal-primario);
+
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(8px);
+}
+
+/* ANIMACIÓN DE LA IMAGEN */
+
+.escena-universo.aparecer img {
+    animation: imagenEmerger 1.5s ease forwards;
+    animation-delay: 0.2s;
+}
+
+@keyframes imagenEmerger {
+    0% {
+        opacity: 0;
+        transform: scale(0.94);
+        filter: blur(8px);
+    }
+
+    65% {
+        opacity: 0.8;
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* BOTÓN DE CONTINUACIÓN */
+
+#siguienteUniverso {
+    color: #ffffff;
+
+    border-color: var(--portal-primario);
+
+    background:
+        linear-gradient(
+            120deg,
+            color-mix(in srgb, var(--portal-primario) 35%, transparent),
+            color-mix(in srgb, var(--portal-secundario) 35%, transparent)
+        );
+
+    box-shadow:
+        0 0 15px var(--portal-primario),
+        0 0 25px color-mix(in srgb, var(--portal-secundario) 60%, transparent);
+}
+
+/* ===================================
+   PANTALLA FINAL
+=================================== */
+
+.pantalla-final {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 100%, #173c70 0%, transparent 60%),
+        linear-gradient(180deg, #050d25, #0b1b3b 65%, #102b50);
+
+    animation: aparecerFinal 2s ease both;
+}
+
+@keyframes aparecerFinal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===================================
+   CIELO ESTRELLADO DE LA PANTALLA FINAL
+=================================== */
+
+.pantalla-final > .estrella {
+    position: absolute;
+    z-index: 1;
+
+    display: block;
+    background: #ffffff;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 4px #ffffff,
+        0 0 8px #8fcaff;
+
+    pointer-events: none;
+
+    animation: brillar 3s infinite ease-in-out alternate;
+    animation-delay: var(--retraso, 0s);
+}
+
+/* CONSTELACIONES FINALES */
+
+.pantalla-final > .constelaciones-final {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.pantalla-final .linea-constelacion {
+    stroke: #a8d8ff;
+    stroke-width: 1.5;
+    opacity: 0.8;
+}
+
+.pantalla-final .estrella-constelacion {
+    fill: #ffffff;
+    filter: drop-shadow(0 0 5px #8fcaff);
+}
+/* ===================================
+   ESTRELLAS DE LA PANTALLA FINAL
+=================================== */
+
+.pantalla-final > .estrella {
+    position: absolute;
+    display: block;
+    width: 3px;
+    height: 3px;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    opacity: 0.8;
+
+    box-shadow:
+        0 0 4px #ffffff,
+        0 0 8px #8fcaff;
+
+    pointer-events: none;
+    z-index: 1;
+
+    animation: brillar 3s infinite ease-in-out alternate;
+    animation-delay: var(--retraso, 0s);
+}
+
+/* SOL FINAL */
+
+.sol-final {
+    position: absolute;
+    top: 12%;
+    left: 14%;
+
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffffff 0%,
+            #fff9d6 18%,
+            #ffe58a 48%,
+            #f5b94e 75%,
+            #df8535 100%
+        );
+
+    box-shadow:
+        0 0 15px #fff9d6,
+        0 0 35px #ffe58a,
+        0 0 65px rgba(255, 196, 85, 0.55),
+        0 0 100px rgba(255, 174, 60, 0.2);
+}
+
+
+/* Sol */
+.sol-final {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    top: 12%;
+    left: 13%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #fff9c4 0%,
+        #ffd45e 55%,
+        #ff9d42 100%
+    );
+    box-shadow:
+        0 0 25px #ffe99a,
+        0 0 55px rgba(255, 190, 80, 0.55);
+    animation: flotarFinal 6s ease-in-out infinite alternate;
+}
+
+
+
+/* TEXTO ARCOÍRIS DE LA PANTALLA FINAL */
+
+.contenido-final h2,
+.contenido-final p {
+    background-image: linear-gradient(
+        90deg,
+        #ff0000,
+        #ff9900,
+        #ffff00,
+        #00cc44,
+        #0099ff,
+        #6633ff,
+        #cc33ff,
+        #ff0000
+    );
+
+    background-size: 300% 100%;
+    background-position: 0% center;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+
+    animation: coloresFinales 15s linear infinite;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.35));
+}
+
+.contenido-final h2 {
+    font-size: clamp(28px, 5vw, 46px);
+    margin-bottom: 22px;
+}
+
+.contenido-final p {
+    font-size: clamp(16px, 2.5vw, 21px);
+    line-height: 1.7;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+@keyframes coloresFinales {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 400% center;
+    }
+}
+
+/* Botón de regreso */
+#volverInicio {
+    position: relative;
+    z-index: 3;
+    padding: 13px 30px;
+    border: 1px solid #a9baff;
+    border-radius: 30px;
+    color: white;
+    background: rgba(57, 140, 175, 0.893);
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 150, 150, 0.76);
+}
+
+/* Animaciones */
+@keyframes coloresFinales {
+    from {
+        background-position: 0% center;
+    }
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes flotarFinal {
+    from {
+        transform: translateY(-8px);
+    }
+    to {
+        transform: translateY(8px);
+    }
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 600px) {
+    .sol-final {
+        width: 75px;
+        height: 75px;
+    }
+
+
+    .contenido-final {
+        padding: 25px 18px;
+    }
+}
+
+/* ===================================
+   PORTAL DE LA PANTALLA FINAL
+=================================== */
+
+.portal-final {
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 4px solid #8fcaff;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px #8fcaff,
+        0 0 35px #5baaff,
+        inset 0 0 20px #8fcaff;
+
+    z-index: 1;
+}
+
+/* CENTRO DEL PORTAL */
+
+.portal-final-centro {
+    position: absolute;
+    inset: 13px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.95),
+            rgba(115, 160, 255, 0.65) 35%,
+            rgba(15, 22, 65, 0.95) 75%
+        );
+
+    box-shadow: inset 0 0 15px #ffffff;
+}
+
+@keyframes respirarPortalFinal {
+    from {
+        transform: scale(0.96) rotate(-5deg);
+    }
+
+    to {
+        transform: scale(1.04) rotate(5deg);
+    }
+}
+
+/* TEXTO FINAL */
+
+.contenido-final {
+    position: relative;
+    z-index: 3;
+
+    width: min(90%, 700px);
+
+    text-align: center;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background: rgba(5, 13, 37, 0.62);
+
+    backdrop-filter: blur(4px);
+}
+
+.contenido-final h2 {
+    color: #e3eaff;
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+
+    text-shadow:
+        0 0 12px #ffffff,
+        0 0 25px #8fcaff;
+}
+
+.contenido-final p {
+    margin-top: 20px;
+
+    color: #ffffff;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    line-height: 1.7;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px #8fcaff;
+}
+
+#volverInicio {
+    margin-top: 28px;
+}
+
+/* ===================================
+   OCULTAR CONSTELACIONES EN OTRAS PANTALLAS
+=================================== */
+
+#escena > svg {
+    transition: opacity 1s ease;
+}
+
+#escena:has(#transicionPortal:not(.oculto)) > svg,
+#escena:has(#escenaUniverso:not(.oculto)) > svg,
+#escena:has(#pantallaFinal:not(.oculto)) > svg {
+    opacity: 0 !important;
+}
+
+/* ===================================
+   ADAPTACIÓN A PANTALLAS PEQUEÑAS
+=================================== */
+
+@media (max-width: 600px) {
+
+    .cielo h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: #c6e2ff;
+
+    text-shadow:
+        0 0 5px #c6e2ff,
+        0 0 12px #8fcaff,
+        0 0 25px #5baaff,
+        0 0 40px #3b8cff;
+}
+
+    .cielo p {
+        font-size: 0.9rem;
+        padding: 0 15px;
+    }
+
+    .portal-anillo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .textoPortal,
+    #mensajePortal {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .escena-universo {
+        padding: 15px;
+    }
+
+    .escena-universo img {
+        max-width: 95%;
+        max-height: 60vh;
+    }
+
+    #comenzarViaje,
+    #siguienteUniverso,
+    #volverInicio {
+        padding: 12px 25px;
+        font-size: 14px;
+    }
+
+    .sol-final {
+        width: 45px;
+        height: 45px;
+    }
+
+
+    .contenido-final {
+        padding: 18px;
+    }
+}
+
+/* ===================================
+   ESTRELLAS DEL CIELO INICIAL
+=================================== */
+
+#escena {
+    position: relative;
+    overflow: hidden;
+}
+
+#escena > .estrella {
+    position: absolute;
+    display: block;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow:
+        0 0 4px #ffffff,
+        0 0 8px #8fcaff;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* CONSTELACIONES */
+
+#escena > .constelaciones {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ===================================
+   FRASES DE CADA UNIVERSO
+=================================== */
+
+#fraseUniverso {
+    position: relative;
+    z-index: 3;
+
+    width: 85%;
+    max-width: 750px;
+
+    margin-top: 25px;
+    margin-bottom: 5px;
+
+    color: #ffffff;
+    font-size: 18px;
+    letter-spacing: 3px;
+    line-height: 1.6;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #ffffff,
+        0 0 20px #ffffff;
+}
+
+/* BAJAR TODO EL CONTENIDO DEL UNIVERSO */
+
+.escena-universo > *:not(.estrella) {
+    transform: translateY(5px);
+}
+
+/* COLOR DEL BRILLO DE LAS FRASES */
+
+.escena-universo #fraseUniverso {
+    text-shadow:
+        0 0 5px var(--portal-primario),
+        0 0 12px var(--portal-primario),
+        0 0 22px var(--portal-primario),
+        0 0 35px var(--portal-primario) !important;
+}
+
+/* ===================================
+   PORTAL ARCOÍRIS ANIMADO
+=================================== */
+
+#transicionPortal.portal-arcoiris .portal-anillo {
+    border: 8px solid transparent;
+
+    background:
+        linear-gradient(#101b38, #101b38) padding-box,
+        conic-gradient(
+            #ff0000,
+            #ff9900,
+            #ffff00,
+            #00cc44,
+            #0099ff,
+            #6633ff,
+            #cc33ff,
+            #ff0000
+        ) border-box;
+
+    box-shadow:
+        0 0 15px #ffffff,
+        0 0 35px #ff83c9,
+        0 0 60px #55cfff,
+        0 0 90px rgba(180, 120, 255, 0.7);
+
+    animation:
+        girarArcoiris 8s linear infinite,
+        respirarArcoiris 3s ease-in-out infinite alternate;
+}
+
+/* CENTRO DEL PORTAL */
+
+#transicionPortal.portal-arcoiris .portal-centro {
+    background: conic-gradient(
+        #ff0000,
+        #ff9900,
+        #ffff00,
+        #00cc44,
+        #0099ff,
+        #6633ff,
+        #cc33ff,
+        #ff0000
+    );
+
+    background-size: 200% 200%;
+
+    animation:
+        moverCentroArcoiris 6s linear infinite,
+        brillarCentroArcoiris 2.5s ease-in-out infinite alternate;
+}
+
+/* GIRO DEL ARCOÍRIS */
+
+@keyframes girarArcoiris {
+    from {
+        filter: hue-rotate(0deg);
+    }
+
+    to {
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* RESPIRACIÓN DEL PORTAL */
+
+@keyframes respirarArcoiris {
+    from {
+        box-shadow:
+            0 0 15px #ffffff,
+            0 0 30px #ff83c9,
+            0 0 50px #55cfff;
+    }
+
+    to {
+        box-shadow:
+            0 0 25px #ffffff,
+            0 0 55px #ff83c9,
+            0 0 85px #55cfff,
+            0 0 110px #9b83ff;
+    }
+}
+
+/* MOVIMIENTO DEL CENTRO */
+
+@keyframes moverCentroArcoiris {
+    from {
+        background-position: 0% 50%;
+        transform: rotate(0deg) scale(1);
+    }
+
+    to {
+        background-position: 100% 50%;
+        transform: rotate(360deg) scale(1.08);
+    }
+}
+
+/* BRILLO DEL CENTRO */
+
+@keyframes brillarCentroArcoiris {
+    from {
+        opacity: 0.75;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===================================
+   BOTONES DE NAVEGACIÓN
+=================================== */
+
+#escenaUniverso .botones-universo {
+    position: absolute !important;
+    bottom: 40px !important;
+    left: 0 !important;
+
+    width: 100% !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    gap: 15px !important;
+}
+
+/* COLORES DINÁMICOS DE LOS BOTONES */
+
+#escenaUniverso .botones-universo button {
+    position: static !important;
+    margin: 0 !important;
+
+    padding: 12px 28px !important;
+
+    font-size: 16px !important;
+    font-weight: bold !important;
+
+    color: #ffffff !important;
+
+    background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--portal-primario) 20%, transparent),
+    color-mix(in srgb, var(--portal-secundario) 20%, transparent)
+) !important;
+
+    border: 2px solid var(--portal-primario) !important;
+    border-radius: 25px !important;
+
+    box-shadow:
+        0 0 8px var(--portal-primario),
+        inset 0 0 8px rgba(255, 255, 255, 0.15) !important;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#escenaUniverso .botones-universo button:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 12px var(--portal-primario),
+        0 0 20px var(--portal-secundario) !important;
+}
+
+
+/* ===================================
+   LUNA MENGUANTE FINAL
+=================================== */
+
+.luna-final {
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    top: 12%;
+    right: 15%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 35%,
+        #ffffff 0%,
+        #edf3ff 50%,
+        #b9d0ff 100%
+    );
+
+    box-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #c8d9ff,
+        0 0 32px #8dbaff,
+        0 0 48px rgba(150, 190, 255, 0.75);
+
+    overflow: hidden;
+
+    animation: brilloLuna 3s ease-in-out infinite alternate;
+}
+
+/* Sombra de la luna menguante */
+
+.luna-final::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 35%;
+
+    border-radius: 50%;
+
+    background: #050d25;
+}
+
+@keyframes brilloLuna {
+    from {
+        box-shadow:
+            0 0 5px #ffffff,
+            0 0 12px #c8d9ff,
+            0 0 22px #8dbaff;
+    }
+
+    to {
+        box-shadow:
+            0 0 12px #ffffff,
+            0 0 25px #c8d9ff,
+            0 0 40px #8dbaff,
+            0 0 55px rgba(150, 190, 255, 0.9);
+    }
+}
